@@ -26,6 +26,14 @@ rl.createInterface({ input: process.stdin }).on('line', l => {
     setTimeout(() => { list('completed'); end('RESPUESTA FINAL'); }, 1500);
     return;
   }
+  if (m.text === 'agentes') {
+    const agent = (n, detail, done) => say({ type: 'tool', chat: m.chat, id: 'agent-' + n, title: 'Agente ' + n + ' · explorar', detail, done, ok: true, about: '', output: '' });
+    agent('Ana', 'buscar\\n· Leer uno.rs', false);
+    agent('Beto', 'probar', false);
+    setTimeout(() => agent('Beto', 'probar', true), 700);
+    setTimeout(() => { agent('Ana', 'buscar', true); end('Juntos'); }, 4000);
+    return;
+  }
   if (m.text === 'largo') return end('ñ"'.repeat(700000) + ' FIN');
   if (m.text !== 'mirá') return end('Carpeta: ' + m.cwd + ' Sitio: ' + m.site + ' [enlace](https://ejemplo.invalid/x)');
   const p = spawn(${JSON.stringify(program)}, ['mcp']);
@@ -71,6 +79,17 @@ await run(async () => {
   await sleep(200);
   assert.equal(await chat(`document.querySelector('.log').scrollTop`), 100, 'baja aunque el usuario haya subido a leer');
   ok('la lista de tareas no tapa la respuesta, y se pliega al terminar');
+
+  const count = `document.querySelector('.composer .pill.working')?.innerText.trim()`;
+  await send('agentes');
+  await until('dos agentes', () => chat(`${count} === '2'`));
+  await chat(`document.querySelector('.composer .pill.working').click()`);
+  await until('uno sigue y el otro terminó', () => chat(`(() => { const m = document.querySelector('.menu.agents'); return !!m && m.querySelectorAll('.dot.on').length === 1 && m.querySelectorAll('.dot.ok').length === 1 && m.innerText.includes('Leer uno.rs'); })()`));
+  assert(await chat(`document.querySelectorAll('.menu.agents h2').length === 1`), 'en el navegador no hay otras sesiones');
+  await chat(`[...document.querySelectorAll('.menu.agents button')].find(b => b.innerText.includes('Ana')).click()`);
+  await until('se abre su línea', () => chat(`!document.querySelector('.menu.agents') && [...document.querySelectorAll('details.tool[open]')].some(d => d.textContent.includes('Ana'))`));
+  await until('terminan todos', () => chat(`document.querySelector('.log').textContent.includes('Juntos') && !document.querySelector('.composer .pill.working')`));
+  ok('el botón de agentes dice quién trabaja y lleva a su línea');
 
   // Un cuadrado de un píxel, pegado como una captura de pantalla.
   const paste = () => chat(`(() => { const bytes = Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='), c => c.charCodeAt(0));
