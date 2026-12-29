@@ -26,3 +26,21 @@ jobs:
         The browser extension, for Chrome, Brave, Edge, Vivaldi and Chromium on Macs with Apple Silicon.
 
         Unzip `kravn-extension.zip`, open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and pick the folder. It needs the [desktop app](https://github.com/kravn-ai/kravn-local/releases) or [Kravn Code](https://github.com/kravn-ai/kravn-code/releases) of the same version.
+  # Only when the store's item exists: see store/listing.md. Google reviews each version before showing it.
+  store:
+    needs: publish
+    if: github.ref_type == 'tag' && !contains(github.ref_name, '-') && vars.CHROME_EXTENSION_ID != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: store
+          path: store-package
+      - run: scripts/publish-store.sh store-package/*.zip
+        env:
+          EXTENSION_ID: ${{ vars.CHROME_EXTENSION_ID }}
+          PUBLISHER_ID: ${{ vars.CHROME_PUBLISHER_ID }}
+          SERVICE_ACCOUNT: ${{ secrets.CHROME_SERVICE_ACCOUNT }}

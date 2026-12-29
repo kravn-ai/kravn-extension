@@ -2,3 +2,4 @@
 /extension/kravn
 .DS_Store
 node_modules/
+/out
