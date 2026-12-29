@@ -221,7 +221,7 @@ async function receive(panel, m) {
       room.busy.add(m.chat);
       room.asker = null;
       if (m.chat !== room.chat) choose(room, m.chat);
-      (room.entries ??= []).push({ kind: 'user', text: m.text, at: Math.floor(Date.now() / 1000) });
+      (room.entries ??= []).push({ kind: 'user', text: m.text, at: Math.floor(Date.now() / 1000), attachments: m.attachments?.filter(a => !a.open) });
       Object.assign(room.about, { provider: m.provider, model: m.model });
       // Así «esta página» es la que está mirando ahora.
       const tab = panel.tab ?? (await chrome.tabs.query({ active: true, lastFocusedWindow: true }))[0]?.id;
@@ -285,7 +285,7 @@ function fromCore(room, line) {
   }
   if (e.chat === room.chat && e.type === 'asked') {
     // Lo escribió desde la app o el editor.
-    (room.entries ??= []).push({ kind: 'user', text: e.text, at: Math.floor(Date.now() / 1000) });
+    (room.entries ??= []).push({ kind: 'user', text: e.text, at: Math.floor(Date.now() / 1000), attachments: e.attachments });
     Object.assign(room.about, { provider: e.provider, model: e.model });
   } else if (e.chat && e.chat === room.chat && !['suggestion', 'moded'].includes(e.type)) note(room, e);
   toAll();

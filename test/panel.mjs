@@ -72,6 +72,22 @@ await run(async () => {
   assert.equal(await chat(`document.querySelector('.log').scrollTop`), 100, 'baja aunque el usuario haya subido a leer');
   ok('la lista de tareas no tapa la respuesta, y se pliega al terminar');
 
+  // Un cuadrado de un píxel, pegado como una captura de pantalla.
+  await chat(`(() => { const bytes = Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='), c => c.charCodeAt(0));
+    const d = new DataTransfer(); d.items.add(new File([bytes], 'captura.png', { type: 'image/png' }));
+    document.querySelector('textarea').dispatchEvent(new ClipboardEvent('paste', { clipboardData: d, bubbles: true, cancelable: true })); })()`);
+  await until('captura en lo que se escribe', () => chat(`!!document.querySelector('.composer .thumb img')`));
+  await send('mirá esto');
+  const pasted = `[...document.querySelectorAll('.user')].find(u => u.textContent.includes('mirá esto'))?.querySelector('.thumb img')`;
+  await until('captura en el mensaje', () => chat(`${pasted}?.naturalWidth === 1 && !document.querySelector('.composer .thumb')`));
+  await chat(`${pasted}.closest('button').click()`);
+  await until('captura agrandada', () => chat(`!!document.querySelector('dialog.zoom[open] img')`));
+  await chat(`document.querySelector('dialog.zoom').click()`);
+  await sleep(200);
+  await chat(`location.reload()`);
+  await until('captura al reabrir el panel', () => chat(`${pasted}?.naturalWidth === 1`).catch(() => false));
+  ok('la captura adjunta queda en el mensaje, se agranda y sigue ahí al reabrir');
+
   await send('largo');
   await until('baja con el mensaje nuevo', async () => await below() === 0);
   await until('respuesta larga', () => chat(`document.body.textContent.includes('ñ" FIN')`));
