@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
-import { evaluate, id, ok, openPage, program, run, temp, until } from './browser.mjs';
+import { evaluate, id, ok, openPage, program, run, sleep, temp, until } from './browser.mjs';
 
 // Contesta como el núcleo. Con «mirá», usa el navegador igual que un modelo: con un servidor MCP que arranca él.
 writeFileSync(path.join(temp, 'core'), `#!${process.execPath}
@@ -18,6 +18,14 @@ rl.createInterface({ input: process.stdin }).on('line', l => {
   if (m.type === 'list_chats') say({ type: 'chats', chats: [] });
   if (m.type !== 'send') return;
   const end = text => { say({ type: 'text', chat: m.chat, delta: text }); say({ type: 'ended', chat: m.chat, outcome: 'completed', seconds: 66 }); say({ type: 'done', chat: m.chat }); };
+  if (m.text === 'tareas') {
+    const list = status => say({ type: 'tasks', chat: m.chat, tasks: Array.from({ length: 12 }, (_, i) => ({ text: 'Tarea ' + i, status })) });
+    say({ type: 'text', chat: m.chat, delta: 'renglón\\n\\n'.repeat(60) });
+    setTimeout(() => list('in_progress'), 300);
+    setTimeout(() => say({ type: 'text', chat: m.chat, delta: 'más\\n\\n'.repeat(12) }), 600);
+    setTimeout(() => { list('completed'); end('RESPUESTA FINAL'); }, 1500);
+    return;
+  }
   if (m.text === 'largo') return end('ñ"'.repeat(700000) + ' FIN');
   if (m.text !== 'mirá') return end('Carpeta: ' + m.cwd + ' Sitio: ' + m.site + ' [enlace](https://ejemplo.invalid/x)');
   const p = spawn(${JSON.stringify(program)}, ['mcp']);
@@ -43,7 +51,29 @@ await run(async () => {
   await until('cierre', () => chat(`document.querySelectorAll('.end:not(.failed, .stopped)').length === 1`));
   ok('contesta desde su lugar propio, sin terminal ni edición, y avisa que terminó');
 
+  // Cuánto falta bajar para ver el final.
+  const below = () => chat(`(() => { const l = document.querySelector('.log'); return Math.round(l.scrollHeight - l.scrollTop - l.clientHeight); })()`);
+  await send('tareas');
+  await until('lista de tareas', () => chat(`document.querySelectorAll('.tasks li').length === 12 && document.querySelector('.tasks').open`));
+  await until('texto después de la lista', () => chat(`document.querySelector('.log').textContent.includes('más')`));
+  await sleep(200);
+  assert.equal(await below(), 0, 'la lista de tareas tapa la respuesta');
+  await until('respuesta final', () => chat(`document.querySelector('.log').textContent.includes('RESPUESTA FINAL')`));
+  await until('lista plegada', () => chat(`!document.querySelector('.tasks').open`));
+  await sleep(200);
+  assert.equal(await below(), 0, 'la respuesta final queda tapada');
+  await chat(`document.querySelector('.tasks').open = true`);
+  await sleep(200);
+  assert.equal(await below(), 0, 'abrir la lista tapa la respuesta');
+  await chat(`document.querySelector('.log').scrollTop = 100`);
+  await sleep(200);
+  await chat(`document.querySelector('.tasks').open = false`);
+  await sleep(200);
+  assert.equal(await chat(`document.querySelector('.log').scrollTop`), 100, 'baja aunque el usuario haya subido a leer');
+  ok('la lista de tareas no tapa la respuesta, y se pliega al terminar');
+
   await send('largo');
+  await until('baja con el mensaje nuevo', async () => await below() === 0);
   await until('respuesta larga', () => chat(`document.body.textContent.includes('ñ" FIN')`));
   ok('recibe respuestas de más de 1 MB');
 
