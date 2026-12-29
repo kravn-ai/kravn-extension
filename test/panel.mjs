@@ -73,10 +73,22 @@ await run(async () => {
   ok('la lista de tareas no tapa la respuesta, y se pliega al terminar');
 
   // Un cuadrado de un píxel, pegado como una captura de pantalla.
-  await chat(`(() => { const bytes = Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='), c => c.charCodeAt(0));
+  const paste = () => chat(`(() => { const bytes = Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='), c => c.charCodeAt(0));
     const d = new DataTransfer(); d.items.add(new File([bytes], 'captura.png', { type: 'image/png' }));
     document.querySelector('textarea').dispatchEvent(new ClipboardEvent('paste', { clipboardData: d, bubbles: true, cancelable: true })); })()`);
+  await paste();
   await until('captura en lo que se escribe', () => chat(`!!document.querySelector('.composer .thumb img')`));
+  // Alcanza con la captura: no hace falta escribir.
+  const messages = () => chat(`document.querySelectorAll('.user').length`);
+  const sent = await messages();
+  await until('se puede enviar sin texto', () => chat(`!document.querySelector('.send').disabled`));
+  await chat(`document.querySelector('.send').click()`);
+  await until('mensaje con la captura sola', async () => await messages() === sent + 1 && chat(`!!document.querySelector('.log .user:last-of-type .thumb img, .log .user .thumb img')`));
+  await until('contesta', () => chat(`document.querySelectorAll('.end:not(.failed, .stopped)').length === ${sent + 1}`));
+  assert(await chat(`document.querySelector('.send').disabled`), 'sin texto ni adjunto no se envía');
+  ok('manda una captura sin escribir nada');
+  await paste();
+  await until('otra captura', () => chat(`!!document.querySelector('.composer .thumb img')`));
   await send('mirá esto');
   const pasted = `[...document.querySelectorAll('.user')].find(u => u.textContent.includes('mirá esto'))?.querySelector('.thumb img')`;
   await until('captura en el mensaje', () => chat(`${pasted}?.naturalWidth === 1 && !document.querySelector('.composer .thumb')`));
