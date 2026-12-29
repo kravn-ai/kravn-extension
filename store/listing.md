@@ -104,7 +104,7 @@ Kravn lets the user chat, in the side panel, with an AI model they chose about t
 
 ### Remote code
 
-**No, I am not using remote code.**
+The form may not ask. If it does: **No, I am not using remote code.**
 
 ```
 All the JavaScript and WebAssembly is inside the package. The extension loads no script from the network. The code it runs in a page through the debugger is page.js, included in the package; a model can't send code to run.
@@ -116,6 +116,7 @@ Mark:
 
 - **Website content:** text and screenshots of the pages the user allows.
 - **Web history:** the address of the tab in use and of the ones the user asks to open.
+- **User activity:** the network and console of a page, when the user is testing a site.
 - **Personal communications** and **personally identifiable information:** only if they are on a
   page the user asks about, or in what they write in the chat.
 
@@ -126,6 +127,8 @@ anything unrelated to the single purpose, and it isn't used for credit.
 
 ## Notes for the reviewer
 
+In **Test instructions**, up to 500 characters.
+
 ```
 The extension needs the Kravn app for Mac (Apple Silicon): https://github.com/kravn-ai/kravn-local/releases
 1. Install the app and open it once. It connects the browser on its own.
@@ -133,16 +136,12 @@ The extension needs the Kravn app for Mac (Apple Silicon): https://github.com/kr
 3. Ask "what does this page say?". Kravn asks for permission to read the site, in the chat.
 ```
 
-## First upload
+## Identifier
 
-The store gives the extension its identifier, different from the one it has when loaded
-unpacked. The Kravn program answers only to the identifiers it knows, so before sending it to
-review:
-
-1. Upload `kravn-store-X.zip` and leave it as a draft.
-2. In **Package**, choose **View public key**. Put that key in `extension/manifest.json` and the
-   item's identifier in `src/install.rs`.
-3. Publish a new version of Kravn with that change. Then send the item to review.
+The store gave the extension its own identifier, `hpnannlggdeehgpfhckgfgjfdpijjabl`, different
+from the one it has when loaded unpacked. `src/install.rs` lets both connect. A Kravn older than
+that change doesn't know the store's, so publish the Kravn version that has it before the
+extension.
 
 ## Later versions
 

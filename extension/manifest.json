@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Kravn",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "__MSG_description__",
   "default_locale": "es",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoXYYu6oY4ugpEHCFUSIPyNI7bhQ8FABwjsLi+lyuOnFjkoysupddfarGrGVpzUExvGU5SqyKIz2zL1mIAF7z2yA1+rexV7jRgchog42I4xI6wbdWLG61z/zznNccG4mlJU82mQVstiFAYSz7z7rA8d/VDIjCGTJ+m8Y0PlgdifQyaDanXyjHlnNn+yUpKhcKw/wO0HLXe5BG+qpGtk49VQlhlVH13F3MZmO0DK9SH7otUi2bfpUhLH7vTBmUnlUoHaYY6T5xZxOT4K0NTMRSvbxH+KZi5zMHrnKQUIszAFnlaoyYZZO6sMvUOYfefcU7sk4asmcNKFlGm66DdDbW9wIDAQAB",

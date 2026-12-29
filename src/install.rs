@@ -1,7 +1,9 @@
 //! Prepara la conexión: copia este programa a un lugar fijo, le avisa a cada navegador y lo suma a los servidores MCP de Kravn.
 
-/// Sale de `key` en `extension/manifest.json`. Es la única extensión que el navegador deja conectar.
+/// La que se carga desde una carpeta: sale de `key` en `extension/manifest.json`.
 const EXTENSION: &str = "kkinacjkdbecabjpkncdjbhfdlikklol";
+/// La misma, instalada desde la tienda de Chrome, que le da otro identificador. El navegador no deja conectar ninguna más.
+const STORE: &str = "hpnannlggdeehgpfhckgfgjfdpijjabl";
 const HOST: &str = "com.addlayer.kravn_browser";
 const SERVER: &str = "kravn_browser";
 /// Dentro de `~/Library/Application Support`.
@@ -27,10 +29,7 @@ pub fn install() -> Result<()> {
     if me != program {
         save(&program, &std::fs::read(me)?, 0o755)?;
     }
-    let manifest = json!({
-        "name": HOST, "description": "Kravn", "path": program, "type": "stdio",
-        "allowed_origins": [format!("chrome-extension://{EXTENSION}/")],
-    });
+    let manifest = manifest(&program);
     let found = browsers(&home);
     if found.is_empty() {
         bail!("No encontré Chrome, Brave, Edge, Vivaldi ni Chromium. Abrí el navegador una vez y repetí este paso");
@@ -44,6 +43,14 @@ pub fn install() -> Result<()> {
     servers(&config, Some(json!({"command": program, "args": ["mcp"]})))?;
     println!("Listo: servidor `{SERVER}` en {}", config.display());
     Ok(())
+}
+
+/// Lo que lee el navegador para saber qué programa abrir y a qué extensiones dejar.
+fn manifest(program: &Path) -> Value {
+    json!({
+        "name": HOST, "description": "Kravn", "path": program, "type": "stdio",
+        "allowed_origins": ([EXTENSION, STORE].map(|id| format!("chrome-extension://{id}/"))),
+    })
 }
 
 pub fn uninstall() -> Result<()> {
@@ -99,6 +106,11 @@ fn save(path: &Path, data: &[u8], mode: u32) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn lets_in_the_loaded_one_and_the_one_from_the_store() {
+        assert_eq!(manifest(Path::new("/k"))["allowed_origins"], json!(["chrome-extension://kkinacjkdbecabjpkncdjbhfdlikklol/", "chrome-extension://hpnannlggdeehgpfhckgfgjfdpijjabl/"]));
+    }
 
     #[test]
     fn keeps_the_other_servers() {
