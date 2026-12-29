@@ -1,0 +1,28 @@
+# Publishes a version when its tag is pushed: `git tag v0.1.0 && git push origin v0.1.0`.
+# Run by hand (Actions, Release, Run workflow) it builds and keeps the files without publishing.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: ./.github/workflows/ci.yml
+    secrets: inherit
+  publish:
+    needs: build
+    uses: kravn-ai/kravn-core/.github/workflows/publish.yml@main
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    with:
+      notes: |
+        The browser extension, for Chrome, Brave, Edge, Vivaldi and Chromium on Macs with Apple Silicon.
+
+        Unzip `kravn-extension.zip`, open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and pick the folder. It needs the [desktop app](https://github.com/kravn-ai/kravn-local/releases) or [Kravn Code](https://github.com/kravn-ai/kravn-code/releases) of the same version.

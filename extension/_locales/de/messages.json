@@ -1,0 +1,80 @@
+{
+  "description": {
+    "message": "Die Modelle von Kravn nutzen deinen Browser, mit deiner Erlaubnis für jede Website."
+  },
+  "askRead": {
+    "message": "Darf Kravn diese Website lesen?"
+  },
+  "askAct": {
+    "message": "Darf Kravn auf dieser Website handeln?"
+  },
+  "from": {
+    "message": "Angefragt von der Unterhaltung in $1"
+  },
+  "remember": {
+    "message": "Immer merken"
+  },
+  "allowRead": {
+    "message": "Nur lesen"
+  },
+  "allowAct": {
+    "message": "Lesen, klicken und schreiben"
+  },
+  "deny": {
+    "message": "Nicht erlauben"
+  },
+  "privacy": {
+    "message": "Was gelesen wird, geht an das gewählte Modell, außer es ist lokal."
+  },
+  "connected": {
+    "message": "Mit Kravn verbunden"
+  },
+  "disconnected": {
+    "message": "Keine Verbindung mit Kravn. Das Programm kravn-browser muss installiert werden."
+  },
+  "paused": {
+    "message": "Pausiert: Kein Modell kann den Browser nutzen"
+  },
+  "pause": {
+    "message": "Pausieren"
+  },
+  "resume": {
+    "message": "Fortsetzen"
+  },
+  "sites": {
+    "message": "Erlaubte Websites"
+  },
+  "revoke": {
+    "message": "Entfernen"
+  },
+  "canRead": {
+    "message": "lesen"
+  },
+  "canAct": {
+    "message": "lesen und handeln"
+  },
+  "settings": {
+    "message": "Browser-Einstellungen"
+  },
+  "noCore": {
+    "message": "Kravn Code wurde in deinem Editor nicht gefunden. Installiere es und öffne dieses Panel erneut."
+  },
+  "noPanel": {
+    "message": "Das Panel wurde noch nicht erstellt. Führe scripts/build.sh in kravn-extension aus."
+  },
+  "chatElsewhere": {
+    "message": "Diese Unterhaltung ist in einem anderen Browserfenster geöffnet."
+  },
+  "allowReadAlways": {
+    "message": "Nur lesen, immer"
+  },
+  "allowActAlways": {
+    "message": "Lesen, klicken und schreiben, immer"
+  },
+  "untilClose": {
+    "message": "Bis du den Browser schließt"
+  },
+  "seePage": {
+    "message": "Zur Seite wechseln, die Kravn geöffnet hat"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "description": {
+    "message": "Моделі Kravn використовують ваш браузер із вашого дозволу для кожного сайту."
+  },
+  "askRead": {
+    "message": "Дозволити Kravn читати цей сайт?"
+  },
+  "askAct": {
+    "message": "Дозволити Kravn діяти на цьому сайті?"
+  },
+  "from": {
+    "message": "Запит із розмови в $1"
+  },
+  "remember": {
+    "message": "Запам'ятати назавжди"
+  },
+  "allowRead": {
+    "message": "Лише читати"
+  },
+  "allowAct": {
+    "message": "Читати, натискати й вводити текст"
+  },
+  "deny": {
+    "message": "Не дозволяти"
+  },
+  "privacy": {
+    "message": "Прочитане надсилається вибраній моделі, якщо вона не локальна."
+  },
+  "connected": {
+    "message": "Підключено до Kravn"
+  },
+  "disconnected": {
+    "message": "Немає зв'язку з Kravn. Потрібно встановити програму kravn-browser."
+  },
+  "paused": {
+    "message": "Пауза: моделі не можуть використовувати браузер"
+  },
+  "pause": {
+    "message": "Призупинити"
+  },
+  "resume": {
+    "message": "Відновити"
+  },
+  "sites": {
+    "message": "Дозволені сайти"
+  },
+  "revoke": {
+    "message": "Прибрати"
+  },
+  "canRead": {
+    "message": "читання"
+  },
+  "canAct": {
+    "message": "читання й дії"
+  },
+  "settings": {
+    "message": "Налаштування браузера"
+  },
+  "noCore": {
+    "message": "Kravn Code не знайдено у вашому редакторі. Встановіть його й знову відкрийте цю панель."
+  },
+  "noPanel": {
+    "message": "Панель не зібрано. Запустіть scripts/build.sh у kravn-extension."
+  },
+  "chatElsewhere": {
+    "message": "Цю розмову відкрито в іншому вікні браузера."
+  },
+  "allowReadAlways": {
+    "message": "Лише читати, завжди"
+  },
+  "allowActAlways": {
+    "message": "Читати, натискати й вводити текст, завжди"
+  },
+  "untilClose": {
+    "message": "Доки ви не закриєте браузер"
+  },
+  "seePage": {
+    "message": "Перейти на сторінку, яку відкрив Kravn"
+  }
+}

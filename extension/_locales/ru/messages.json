@@ -1,0 +1,80 @@
+{
+  "description": {
+    "message": "Модели Kravn используют ваш браузер с вашего разрешения для каждого сайта."
+  },
+  "askRead": {
+    "message": "Разрешить Kravn читать этот сайт?"
+  },
+  "askAct": {
+    "message": "Разрешить Kravn действовать на этом сайте?"
+  },
+  "from": {
+    "message": "Запрос из беседы в $1"
+  },
+  "remember": {
+    "message": "Запомнить навсегда"
+  },
+  "allowRead": {
+    "message": "Только читать"
+  },
+  "allowAct": {
+    "message": "Читать, нажимать и вводить текст"
+  },
+  "deny": {
+    "message": "Не разрешать"
+  },
+  "privacy": {
+    "message": "Прочитанное отправляется выбранной модели, если она не локальная."
+  },
+  "connected": {
+    "message": "Подключено к Kravn"
+  },
+  "disconnected": {
+    "message": "Нет связи с Kravn. Нужно установить программу kravn-browser."
+  },
+  "paused": {
+    "message": "Пауза: модели не могут использовать браузер"
+  },
+  "pause": {
+    "message": "Приостановить"
+  },
+  "resume": {
+    "message": "Возобновить"
+  },
+  "sites": {
+    "message": "Разрешённые сайты"
+  },
+  "revoke": {
+    "message": "Убрать"
+  },
+  "canRead": {
+    "message": "чтение"
+  },
+  "canAct": {
+    "message": "чтение и действия"
+  },
+  "settings": {
+    "message": "Настройки браузера"
+  },
+  "noCore": {
+    "message": "Kravn Code не найден в вашем редакторе. Установите его и снова откройте эту панель."
+  },
+  "noPanel": {
+    "message": "Панель не собрана. Запустите scripts/build.sh в kravn-extension."
+  },
+  "chatElsewhere": {
+    "message": "Эта беседа открыта в другом окне браузера."
+  },
+  "allowReadAlways": {
+    "message": "Только читать, всегда"
+  },
+  "allowActAlways": {
+    "message": "Читать, нажимать и вводить текст, всегда"
+  },
+  "untilClose": {
+    "message": "Пока вы не закроете браузер"
+  },
+  "seePage": {
+    "message": "Перейти на страницу, открытую Kravn"
+  }
+}

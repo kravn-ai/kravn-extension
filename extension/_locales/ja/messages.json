@@ -1,0 +1,80 @@
+{
+  "description": {
+    "message": "Kravn のモデルが、サイトごとの許可を得てブラウザーを使います。"
+  },
+  "askRead": {
+    "message": "Kravn がこのサイトを読み取ることを許可しますか？"
+  },
+  "askAct": {
+    "message": "Kravn がこのサイトで操作することを許可しますか？"
+  },
+  "from": {
+    "message": "$1 の会話からのリクエスト"
+  },
+  "remember": {
+    "message": "常に記憶する"
+  },
+  "allowRead": {
+    "message": "読み取りのみ"
+  },
+  "allowAct": {
+    "message": "読み取り、クリック、入力"
+  },
+  "deny": {
+    "message": "許可しない"
+  },
+  "privacy": {
+    "message": "読み取った内容は、ローカルでない限り、選んだモデルに送信されます。"
+  },
+  "connected": {
+    "message": "Kravn に接続しています"
+  },
+  "disconnected": {
+    "message": "Kravn に接続していません。kravn-browser プログラムのインストールが必要です。"
+  },
+  "paused": {
+    "message": "一時停止中：どのモデルもブラウザーを使えません"
+  },
+  "pause": {
+    "message": "一時停止"
+  },
+  "resume": {
+    "message": "再開"
+  },
+  "sites": {
+    "message": "許可したサイト"
+  },
+  "revoke": {
+    "message": "削除"
+  },
+  "canRead": {
+    "message": "読み取り"
+  },
+  "canAct": {
+    "message": "読み取りと操作"
+  },
+  "settings": {
+    "message": "ブラウザーの設定"
+  },
+  "noCore": {
+    "message": "エディターに Kravn Code が見つかりません。インストールして、このパネルを開き直してください。"
+  },
+  "noPanel": {
+    "message": "パネルがまだ作成されていません。kravn-extension で scripts/build.sh を実行してください。"
+  },
+  "chatElsewhere": {
+    "message": "その会話は別のブラウザーウィンドウで開いています。"
+  },
+  "allowReadAlways": {
+    "message": "読み取りのみ（常に許可）"
+  },
+  "allowActAlways": {
+    "message": "読み取り、クリック、入力（常に許可）"
+  },
+  "untilClose": {
+    "message": "ブラウザーを閉じるまで"
+  },
+  "seePage": {
+    "message": "Kravn が開いたページに移動"
+  }
+}

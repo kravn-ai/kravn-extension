@@ -1,0 +1,18 @@
+:root { color-scheme: light dark; --accent: #C9892C; --line: light-dark(#ddd, #444); --soft: light-dark(#666, #aaa); }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 18px; font: 14px/1.45 system-ui, sans-serif; background: light-dark(#fff, #1e1e1e); color: light-dark(#1e1e1e, #eee); }
+header { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-bottom: 12px; }
+h1 { font-size: 17px; margin: 0 0 6px; }
+h2 { font-size: 12px; color: var(--soft); margin: 16px 0 4px; font-weight: 600; }
+p { margin: 0 0 12px; }
+.note { color: var(--soft); font-size: 12px; }
+.site { font-weight: 600; font-size: 15px; overflow-wrap: anywhere; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; }
+button { font: inherit; width: 100%; padding: 8px 12px; margin-top: 8px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }
+button.main { background: var(--accent); border-color: var(--accent); color: #1e1e1e; font-weight: 600; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+label { display: flex; gap: 8px; align-items: center; margin: 12px 0 4px; }
+ul { list-style: none; margin: 0; padding: 0; }
+li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 0; overflow-wrap: anywhere; }
+li button { width: auto; flex: none; margin: 0; padding: 2px 8px; font-size: 12px; }
+[hidden] { display: none !important; }

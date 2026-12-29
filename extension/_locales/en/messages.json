@@ -1,0 +1,80 @@
+{
+  "description": {
+    "message": "Kravn's models use your browser, with your permission on each site."
+  },
+  "askRead": {
+    "message": "Can Kravn read this site?"
+  },
+  "askAct": {
+    "message": "Can Kravn act on this site?"
+  },
+  "from": {
+    "message": "Requested by the conversation in $1"
+  },
+  "remember": {
+    "message": "Remember always"
+  },
+  "allowRead": {
+    "message": "Read only"
+  },
+  "allowAct": {
+    "message": "Read, click and type"
+  },
+  "deny": {
+    "message": "Don't allow"
+  },
+  "privacy": {
+    "message": "What it reads is sent to the model you chose, unless it is local."
+  },
+  "connected": {
+    "message": "Connected to Kravn"
+  },
+  "disconnected": {
+    "message": "Not connected to Kravn. The kravn-browser program needs to be installed."
+  },
+  "paused": {
+    "message": "Paused: no model can use the browser"
+  },
+  "pause": {
+    "message": "Pause"
+  },
+  "resume": {
+    "message": "Resume"
+  },
+  "sites": {
+    "message": "Allowed sites"
+  },
+  "revoke": {
+    "message": "Remove"
+  },
+  "canRead": {
+    "message": "read"
+  },
+  "canAct": {
+    "message": "read and act"
+  },
+  "settings": {
+    "message": "Browser settings"
+  },
+  "noCore": {
+    "message": "Kravn Code was not found in your editor. Install it and open this panel again."
+  },
+  "noPanel": {
+    "message": "The panel has not been built. Run scripts/build.sh in kravn-extension."
+  },
+  "chatElsewhere": {
+    "message": "That conversation is open in another browser window."
+  },
+  "allowReadAlways": {
+    "message": "Read only, always"
+  },
+  "allowActAlways": {
+    "message": "Read, click and type, always"
+  },
+  "untilClose": {
+    "message": "Until you close the browser"
+  },
+  "seePage": {
+    "message": "Go to the page Kravn opened"
+  }
+}

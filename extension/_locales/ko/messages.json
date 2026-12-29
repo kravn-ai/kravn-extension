@@ -1,0 +1,80 @@
+{
+  "description": {
+    "message": "Kravn의 모델이 사이트마다 허락을 받아 브라우저를 사용합니다."
+  },
+  "askRead": {
+    "message": "Kravn이 이 사이트를 읽어도 될까요?"
+  },
+  "askAct": {
+    "message": "Kravn이 이 사이트에서 작업해도 될까요?"
+  },
+  "from": {
+    "message": "$1의 대화에서 요청함"
+  },
+  "remember": {
+    "message": "항상 기억"
+  },
+  "allowRead": {
+    "message": "읽기만"
+  },
+  "allowAct": {
+    "message": "읽기, 클릭, 입력"
+  },
+  "deny": {
+    "message": "허용 안 함"
+  },
+  "privacy": {
+    "message": "읽은 내용은 로컬 모델이 아니면 선택한 모델로 전송됩니다."
+  },
+  "connected": {
+    "message": "Kravn에 연결됨"
+  },
+  "disconnected": {
+    "message": "Kravn에 연결되지 않았습니다. kravn-browser 프로그램을 설치해야 합니다."
+  },
+  "paused": {
+    "message": "일시 중지됨: 어떤 모델도 브라우저를 사용할 수 없습니다"
+  },
+  "pause": {
+    "message": "일시 중지"
+  },
+  "resume": {
+    "message": "다시 시작"
+  },
+  "sites": {
+    "message": "허용된 사이트"
+  },
+  "revoke": {
+    "message": "제거"
+  },
+  "canRead": {
+    "message": "읽기"
+  },
+  "canAct": {
+    "message": "읽기 및 작업"
+  },
+  "settings": {
+    "message": "브라우저 설정"
+  },
+  "noCore": {
+    "message": "편집기에서 Kravn Code를 찾을 수 없습니다. 설치한 뒤 이 패널을 다시 여세요."
+  },
+  "noPanel": {
+    "message": "패널이 아직 만들어지지 않았습니다. kravn-extension에서 scripts/build.sh를 실행하세요."
+  },
+  "chatElsewhere": {
+    "message": "그 대화는 다른 브라우저 창에서 열려 있습니다."
+  },
+  "allowReadAlways": {
+    "message": "읽기만, 항상 허용"
+  },
+  "allowActAlways": {
+    "message": "읽기, 클릭, 입력, 항상 허용"
+  },
+  "untilClose": {
+    "message": "브라우저를 닫을 때까지"
+  },
+  "seePage": {
+    "message": "Kravn이 연 페이지로 이동"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "description": {
+    "message": "Model Kravn memakai browser Anda, dengan izin Anda di setiap situs."
+  },
+  "askRead": {
+    "message": "Bolehkah Kravn membaca situs ini?"
+  },
+  "askAct": {
+    "message": "Bolehkah Kravn bertindak di situs ini?"
+  },
+  "from": {
+    "message": "Diminta oleh percakapan di $1"
+  },
+  "remember": {
+    "message": "Ingat selalu"
+  },
+  "allowRead": {
+    "message": "Hanya membaca"
+  },
+  "allowAct": {
+    "message": "Membaca, mengklik, dan mengetik"
+  },
+  "deny": {
+    "message": "Jangan izinkan"
+  },
+  "privacy": {
+    "message": "Yang dibaca dikirim ke model pilihan Anda, kecuali model lokal."
+  },
+  "connected": {
+    "message": "Terhubung ke Kravn"
+  },
+  "disconnected": {
+    "message": "Tidak terhubung ke Kravn. Program kravn-browser perlu dipasang."
+  },
+  "paused": {
+    "message": "Dijeda: tidak ada model yang bisa memakai browser"
+  },
+  "pause": {
+    "message": "Jeda"
+  },
+  "resume": {
+    "message": "Lanjutkan"
+  },
+  "sites": {
+    "message": "Situs yang diizinkan"
+  },
+  "revoke": {
+    "message": "Hapus"
+  },
+  "canRead": {
+    "message": "membaca"
+  },
+  "canAct": {
+    "message": "membaca dan bertindak"
+  },
+  "settings": {
+    "message": "Pengaturan browser"
+  },
+  "noCore": {
+    "message": "Kravn Code tidak ditemukan di editor Anda. Pasang lalu buka lagi panel ini."
+  },
+  "noPanel": {
+    "message": "Panel belum dibuat. Jalankan scripts/build.sh di kravn-extension."
+  },
+  "chatElsewhere": {
+    "message": "Percakapan itu terbuka di jendela browser lain."
+  },
+  "allowReadAlways": {
+    "message": "Hanya membaca, selalu"
+  },
+  "allowActAlways": {
+    "message": "Membaca, mengklik, dan mengetik, selalu"
+  },
+  "untilClose": {
+    "message": "Sampai Anda menutup browser"
+  },
+  "seePage": {
+    "message": "Buka halaman yang dibuka Kravn"
+  }
+}

@@ -1,0 +1,67 @@
+// Prueba del panel lateral con el panel real de Kravn Code y un núcleo de mentira. Uso: node test/panel.mjs [ruta de Chromium]
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import { evaluate, id, ok, openPage, program, run, temp, until } from './browser.mjs';
+
+// Contesta como el núcleo. Con «mirá», usa el navegador igual que un modelo: con un servidor MCP que arranca él.
+writeFileSync(path.join(temp, 'core'), `#!${process.execPath}
+const { spawn } = require('node:child_process');
+const rl = require('node:readline');
+const say = v => process.stdout.write(JSON.stringify(v) + '\\n');
+rl.createInterface({ input: process.stdin }).on('line', l => {
+  const m = JSON.parse(l);
+  if (m.type === 'detach') process.exit();
+  if (m.type === 'list_models') say({ type: 'provider', status: { provider: 'claude', available: true, reason: null, commands: [], account: { signed: true, expires: null },
+    models: [{ provider: 'claude', id: 'falso', label: 'Modelo Falso', tools: true, images: true, efforts: [], default_effort: null, ultracode: false, small: false }] } });
+  if (m.type === 'list_chats') say({ type: 'chats', chats: [] });
+  if (m.type !== 'send') return;
+  const end = text => { say({ type: 'text', chat: m.chat, delta: text }); say({ type: 'ended', chat: m.chat, outcome: 'completed', seconds: 66 }); say({ type: 'done', chat: m.chat }); };
+  if (m.text === 'largo') return end('ñ"'.repeat(700000) + ' FIN');
+  if (m.text !== 'mirá') return end('Carpeta: ' + m.cwd + ' Sitio: ' + m.site + ' [enlace](https://ejemplo.invalid/x)');
+  const p = spawn(${JSON.stringify(program)}, ['mcp']);
+  rl.createInterface({ input: p.stdout }).on('line', r => { p.kill(); end('Sitio: ' + m.site + ' Veo: ' + JSON.parse(r).result.content[0].text); });
+  p.stdin.write(JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'browser_tabs', arguments: {} } }) + '\\n');
+});
+`, { mode: 0o755 });
+const server = http.createServer((q, r) => r.setHeader('content-type', 'text/html').end('<title>Mirada</title>hola')).listen(0);
+
+await run(async () => {
+  const panel = await openPage(`chrome-extension://${id}/panel.html`);
+  const chat = code => evaluate(panel, code);
+  await until('panel de Kravn Code', () => chat(`!!document.querySelector('textarea') && document.body.innerText.includes('Falso')`).catch(() => false));
+  ok('abre directo en el chat, con los modelos de Kravn Code y sin pedir una carpeta');
+
+  const send = text => chat(`(() => { const t = document.querySelector('textarea'); t.value = ${JSON.stringify(text)};
+    t.dispatchEvent(new Event('input', { bubbles: true })); t.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); })()`);
+  await send('hola');
+  const place = path.join(temp, 's/chat');
+  await until('respuesta', () => chat(`document.body.innerText.includes(${JSON.stringify(`Carpeta: ${place}`)})`));
+  const denied = JSON.parse(readFileSync(path.join(place, '.claude/settings.json'), 'utf8')).permissions.deny;
+  assert(['Bash', 'Edit', 'Write'].every(t => denied.includes(t)));
+  await until('cierre', () => chat(`document.querySelectorAll('.end:not(.failed, .stopped)').length === 1`));
+  ok('contesta desde su lugar propio, sin terminal ni edición, y avisa que terminó');
+
+  await send('largo');
+  await until('respuesta larga', () => chat(`document.body.textContent.includes('ñ" FIN')`));
+  ok('recibe respuestas de más de 1 MB');
+
+  const site = `http://localhost:${server.address().port}`;
+  const seen = await openPage(site);
+  await until('página', () => evaluate(seen, 'document.title === "Mirada"'));
+  await send('mirá');
+  await until('pestaña', () => chat(`document.body.innerText.includes('Veo: ')`));
+  const text = await chat(`document.body.innerText.split('Veo: ')[1].slice(0, 120)`);
+  assert(text.includes('(en uso)') && text.includes(site) && !text.includes('Mirada'), text);
+  assert(await chat(`document.body.innerText.includes(${JSON.stringify(`Sitio: ${new URL(site).host} Veo`)})`));
+  // En el propio panel no hay un sitio.
+  assert(await chat(`document.body.innerText.includes('Sitio: null')`));
+  ok('el chat empieza por la página que se está mirando, sin leerla');
+
+  await chat(`document.getElementById('settings').click()`);
+  await until('ajustes', () => chat(`!!document.getElementById('browser').contentDocument.getElementById('status')?.textContent`));
+  await chat(`document.getElementById('settings').click()`);
+  assert.equal(await chat(`document.getElementById('browser').hidden`), true);
+  ok('muestra y oculta los ajustes');
+});

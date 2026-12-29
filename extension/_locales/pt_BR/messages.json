@@ -1,0 +1,80 @@
+{
+  "description": {
+    "message": "Os modelos do Kravn usam seu navegador, com sua permissão em cada site."
+  },
+  "askRead": {
+    "message": "O Kravn pode ler este site?"
+  },
+  "askAct": {
+    "message": "O Kravn pode agir neste site?"
+  },
+  "from": {
+    "message": "Pedido pela conversa de $1"
+  },
+  "remember": {
+    "message": "Lembrar sempre"
+  },
+  "allowRead": {
+    "message": "Somente ler"
+  },
+  "allowAct": {
+    "message": "Ler, clicar e escrever"
+  },
+  "deny": {
+    "message": "Não permitir"
+  },
+  "privacy": {
+    "message": "O que ele lê é enviado ao modelo que você escolheu, a menos que seja local."
+  },
+  "connected": {
+    "message": "Conectado ao Kravn"
+  },
+  "disconnected": {
+    "message": "Sem conexão com o Kravn. Falta instalar o programa kravn-browser."
+  },
+  "paused": {
+    "message": "Em pausa: nenhum modelo pode usar o navegador"
+  },
+  "pause": {
+    "message": "Pausar"
+  },
+  "resume": {
+    "message": "Retomar"
+  },
+  "sites": {
+    "message": "Sites permitidos"
+  },
+  "revoke": {
+    "message": "Remover"
+  },
+  "canRead": {
+    "message": "ler"
+  },
+  "canAct": {
+    "message": "ler e agir"
+  },
+  "settings": {
+    "message": "Ajustes do navegador"
+  },
+  "noCore": {
+    "message": "Não encontrei o Kravn Code no seu editor. Instale-o e abra este painel de novo."
+  },
+  "noPanel": {
+    "message": "Falta montar o painel. Execute scripts/build.sh em kravn-extension."
+  },
+  "chatElsewhere": {
+    "message": "Essa conversa está aberta em outra janela do navegador."
+  },
+  "allowReadAlways": {
+    "message": "Somente ler, sempre"
+  },
+  "allowActAlways": {
+    "message": "Ler, clicar e escrever, sempre"
+  },
+  "untilClose": {
+    "message": "Até você fechar o navegador"
+  },
+  "seePage": {
+    "message": "Ir para a página que o Kravn abriu"
+  }
+}

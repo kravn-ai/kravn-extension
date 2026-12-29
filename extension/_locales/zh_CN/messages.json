@@ -1,0 +1,80 @@
+{
+  "description": {
+    "message": "Kravn 的模型可以使用你的浏览器，每个网站都需要你的许可。"
+  },
+  "askRead": {
+    "message": "允许 Kravn 读取此网站吗？"
+  },
+  "askAct": {
+    "message": "允许 Kravn 在此网站上操作吗？"
+  },
+  "from": {
+    "message": "来自 $1 中的对话"
+  },
+  "remember": {
+    "message": "始终记住"
+  },
+  "allowRead": {
+    "message": "仅读取"
+  },
+  "allowAct": {
+    "message": "读取、点击和输入"
+  },
+  "deny": {
+    "message": "不允许"
+  },
+  "privacy": {
+    "message": "读取的内容会发送给你选择的模型，本地模型除外。"
+  },
+  "connected": {
+    "message": "已连接 Kravn"
+  },
+  "disconnected": {
+    "message": "未连接 Kravn。需要安装 kravn-browser 程序。"
+  },
+  "paused": {
+    "message": "已暂停：任何模型都不能使用浏览器"
+  },
+  "pause": {
+    "message": "暂停"
+  },
+  "resume": {
+    "message": "继续"
+  },
+  "sites": {
+    "message": "已允许的网站"
+  },
+  "revoke": {
+    "message": "移除"
+  },
+  "canRead": {
+    "message": "读取"
+  },
+  "canAct": {
+    "message": "读取和操作"
+  },
+  "settings": {
+    "message": "浏览器设置"
+  },
+  "noCore": {
+    "message": "在你的编辑器中没有找到 Kravn Code。请安装后重新打开此面板。"
+  },
+  "noPanel": {
+    "message": "面板尚未构建。请在 kravn-extension 中运行 scripts/build.sh。"
+  },
+  "chatElsewhere": {
+    "message": "该对话已在另一个浏览器窗口中打开。"
+  },
+  "allowReadAlways": {
+    "message": "仅读取（始终允许）"
+  },
+  "allowActAlways": {
+    "message": "读取、点击和输入（始终允许）"
+  },
+  "untilClose": {
+    "message": "直到你关闭浏览器"
+  },
+  "seePage": {
+    "message": "前往 Kravn 打开的页面"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "description": {
+    "message": "Modele Kravn używają twojej przeglądarki za twoją zgodą na każdej stronie."
+  },
+  "askRead": {
+    "message": "Czy Kravn może czytać tę stronę?"
+  },
+  "askAct": {
+    "message": "Czy Kravn może działać na tej stronie?"
+  },
+  "from": {
+    "message": "Prosi o to rozmowa w $1"
+  },
+  "remember": {
+    "message": "Zapamiętaj na zawsze"
+  },
+  "allowRead": {
+    "message": "Tylko czytanie"
+  },
+  "allowAct": {
+    "message": "Czytanie, klikanie i pisanie"
+  },
+  "deny": {
+    "message": "Nie zezwalaj"
+  },
+  "privacy": {
+    "message": "To, co przeczyta, trafia do wybranego modelu, chyba że jest lokalny."
+  },
+  "connected": {
+    "message": "Połączono z Kravn"
+  },
+  "disconnected": {
+    "message": "Brak połączenia z Kravn. Trzeba zainstalować program kravn-browser."
+  },
+  "paused": {
+    "message": "Wstrzymano: żaden model nie może używać przeglądarki"
+  },
+  "pause": {
+    "message": "Wstrzymaj"
+  },
+  "resume": {
+    "message": "Wznów"
+  },
+  "sites": {
+    "message": "Dozwolone strony"
+  },
+  "revoke": {
+    "message": "Usuń"
+  },
+  "canRead": {
+    "message": "czytanie"
+  },
+  "canAct": {
+    "message": "czytanie i działanie"
+  },
+  "settings": {
+    "message": "Ustawienia przeglądarki"
+  },
+  "noCore": {
+    "message": "Nie znaleziono Kravn Code w twoim edytorze. Zainstaluj go i otwórz ten panel ponownie."
+  },
+  "noPanel": {
+    "message": "Panel nie został zbudowany. Uruchom scripts/build.sh w kravn-extension."
+  },
+  "chatElsewhere": {
+    "message": "Ta rozmowa jest otwarta w innym oknie przeglądarki."
+  },
+  "allowReadAlways": {
+    "message": "Tylko czytanie, zawsze"
+  },
+  "allowActAlways": {
+    "message": "Czytanie, klikanie i pisanie, zawsze"
+  },
+  "untilClose": {
+    "message": "Do zamknięcia przeglądarki"
+  },
+  "seePage": {
+    "message": "Przejdź do strony otwartej przez Kravn"
+  }
+}
