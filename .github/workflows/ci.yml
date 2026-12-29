@@ -26,7 +26,6 @@ jobs:
           persist-credentials: false
       - uses: kravn-ai/kravn-core/.github/actions/setup@main
         with:
-          siblings: kravn-computer kravn-core
           core: "true"
       - run: scripts/build.sh
       - run: cargo test
