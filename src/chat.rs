@@ -104,7 +104,7 @@ fn pieces(line: &str) -> Vec<Value> {
 fn installed() -> Option<PathBuf> {
     let home = crate::home().ok()?;
     let folders = EDITORS.iter().filter_map(|e| std::fs::read_dir(home.join(e).join("extensions")).ok()).flatten().flatten();
-    let cores = folders.filter(|f| f.file_name().to_string_lossy().starts_with("addlayer.kravn-code-")).map(|f| f.path().join("bin/kravn-core"));
+    let cores = folders.filter(|f| ["kravn.kravn-code-", "addlayer.kravn-code-"].iter().any(|p| f.file_name().to_string_lossy().starts_with(p))).map(|f| f.path().join("bin/kravn-core"));
     let apps = [PathBuf::from("/Applications"), home.join("Applications")].map(|a| a.join("Kravn.app/Contents/Resources/bin/kravn-core"));
     cores.chain(apps).filter(|c| c.is_file()).max_by_key(|c| c.metadata().and_then(|m| m.modified()).ok())
 }
